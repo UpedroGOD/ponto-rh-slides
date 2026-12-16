@@ -1,0 +1,302 @@
+/* Dois temas. Escuro: preto com um unico destaque vermelho. Claro: editorial, creme, tinta e verde-musgo.
+   Tudo que muda entre os temas esta em variaveis; o resto do CSS e o mesmo. Mobile primeiro, sem build. */
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../fonts/space-grotesk-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../fonts/space-grotesk-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ===== Tema escuro (padrao) ===== */
+:root, :root[data-tema="escuro"] {
+  --bg: #0c0d10;
+  --superficie: #13151a;
+  --texto: #f4f4f5;
+  --texto-suave: #9aa0ac;
+  --borda: #23262e;
+  --trilho: #1d2026;
+  --chip: #1d2026;
+  --acento: #ff3b47;         /* anel, segundos, detalhes sobre o fundo */
+  --acento-forte: #d91f2a;   /* fundo de botao com texto branco */
+  --ok: #34d399;
+  --sobre-ok: #03130c;
+  --alerta: #fbbf24;
+  --aviso-bg: #fbbf24;
+  --erro: #ff8f8f;
+  --botao-bg: var(--bg);
+  --botao-fg: var(--acento);
+  --botao-borda: var(--acento);
+  --botao-halo: 0 0 0 0 transparent;
+  --botao-ativo: #1a0c0e;
+  --fonte: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fonte-display: var(--fonte);
+  --peso-titulo: 700;
+  --peso-relogio: 700;
+  --fundo: radial-gradient(70% 38% at 50% 0%, rgba(255, 59, 71, 0.08), transparent 70%);
+  --raio: 18px;
+  color-scheme: dark;
+}
+
+/* ===== Tema claro (editorial) ===== */
+:root[data-tema="claro"] {
+  --bg: #f3ede2;
+  --superficie: #fbf7ef;
+  --texto: #1d1b16;
+  --texto-suave: #655d4d;
+  --borda: #d9cfbd;
+  --trilho: #e2d9c6;
+  --chip: #e8dfcd;
+  --acento: #2f6b4f;
+  --acento-forte: #2f6b4f;
+  --ok: #2f6b4f;
+  --sobre-ok: #ffffff;
+  --alerta: #8a5a00;
+  --aviso-bg: #f5d77a;
+  --erro: #b3261e;
+  --botao-bg: #1d1b16;
+  --botao-fg: #f3ede2;
+  --botao-borda: #1d1b16;
+  --botao-halo: 0 0 0 8px var(--bg), 0 0 0 9px #1d1b16;
+  --botao-ativo: #3a362c;
+  --fonte-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --peso-titulo: 400;
+  --peso-relogio: 500;
+  --fundo: none;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+html { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; scrollbar-color: var(--borda) var(--bg); }
+body {
+  font-family: var(--fonte);
+  color: var(--texto);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+}
+[hidden] { display: none !important; }
+
+::selection { background: color-mix(in srgb, var(--acento) 30%, transparent); color: var(--texto); }
+input, textarea { caret-color: var(--acento); }
+
+.fundo { position: fixed; inset: 0; z-index: -1; background: var(--fundo), var(--bg); }
+
+.wrap { max-width: 480px; margin: 0 auto; padding: calc(16px + env(safe-area-inset-top)) 16px 40px; }
+.wrap.largo { max-width: 1080px; }
+
+.topo { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.topo-acoes { display: flex; gap: 8px; }
+.marca { font-family: var(--fonte-display); font-weight: var(--peso-titulo); letter-spacing: 0.02em; font-size: 1.15rem; }
+
+.card { background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio); padding: 22px; }
+.card-interno {
+  margin-top: 18px; padding: 16px; border-radius: 14px; width: 100%;
+  border: 1px solid var(--borda); background: var(--bg); text-align: left;
+}
+.card-interno h2 { font-family: var(--fonte-display); font-weight: var(--peso-titulo); font-size: 1.05rem; margin: 0 0 6px; }
+.centro { display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+h1 { font-family: var(--fonte-display); font-weight: var(--peso-titulo); font-size: 1.4rem; margin: 0 0 16px; letter-spacing: -0.01em; }
+.login-rh { max-width: 420px; margin: 0; }
+h3, .sub, .dia-titulo { font-family: var(--fonte); font-size: 0.9rem; color: var(--texto-suave); margin: 0 0 8px; font-weight: 600; letter-spacing: 0; }
+
+.campos { display: flex; flex-direction: column; gap: 14px; }
+label { display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; color: var(--texto-suave); }
+
+input, textarea, select {
+  font: inherit; color: var(--texto); background: var(--bg);
+  border: 1px solid var(--borda); border-radius: 12px; padding: 12px 14px; width: 100%;
+}
+input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible {
+  outline: 3px solid var(--acento); outline-offset: 2px;
+}
+
+button { font: inherit; cursor: pointer; border: 0; color: var(--texto); touch-action: manipulation; }
+button:disabled { opacity: 0.6; cursor: default; }
+.primario {
+  background: var(--acento-forte); color: #fff;
+  padding: 13px 18px; border-radius: 14px; font-weight: 700; width: 100%; min-height: 48px;
+  transition: transform 0.15s ease, filter 0.2s ease;
+}
+.primario:not(:disabled):active { transform: scale(0.98); filter: brightness(0.85); }
+.ghost {
+  background: transparent; border: 1px solid var(--borda);
+  padding: 9px 14px; border-radius: 12px; font-size: 0.9rem; min-height: 44px;
+}
+.icone { width: 44px; padding: 0; display: grid; place-items: center; }
+.icone svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+/* O icone mostra o tema para o qual o botao troca. */
+:root[data-tema="escuro"] .i-lua, :root[data-tema="claro"] .i-sol { display: none; }
+
+/* Navegacao de app: barra fixa embaixo, respeitando a area segura do iPhone. */
+.abas {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+  display: grid; grid-template-columns: 1fr 1fr;
+  background: var(--bg); border-top: 1px solid var(--borda);
+  padding: 6px 12px calc(6px + env(safe-area-inset-bottom));
+}
+.abas button {
+  background: transparent; border-radius: 12px; color: var(--texto-suave); font-weight: 600; font-size: 0.8rem;
+  min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+}
+.abas svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.abas button[aria-selected="true"] { color: var(--texto); }
+.abas button[aria-selected="true"] svg { stroke: var(--acento); }
+#app { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+
+/* ===== Tela de bater ponto ===== */
+.tela { width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 6px; }
+.local { margin: 0; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--texto-suave); }
+.relogio {
+  display: flex; align-items: flex-start; justify-content: center; gap: 0.1em; margin: 8px 0 2px;
+  font-weight: var(--peso-relogio); font-size: clamp(4.6rem, 25vw, 6.6rem); letter-spacing: -0.05em; line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.relogio #ss { font-size: 0.32em; letter-spacing: -0.02em; color: var(--acento); margin-top: 0.42em; min-width: 1.5em; text-align: left; }
+.relogio-nota { margin: 0 0 6px; font-size: 0.8rem; color: var(--texto-suave); }
+
+/* Palco: o botao no centro e o anel em volta. Cada estado do fluxo troca so o anel e o botao. */
+.palco { position: relative; width: 236px; height: 236px; margin: 14px 0 10px; display: grid; place-items: center; }
+.anel, .anel-check { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.anel { transform: rotate(-90deg); }
+.anel-check { z-index: 2; }
+.anel circle { fill: none; stroke-width: 5; stroke-linecap: round; transform-origin: 110px 110px; }
+.anel-trilho { stroke: var(--trilho); }
+.anel-min { stroke: var(--acento); stroke-dasharray: 100; stroke-dashoffset: 100; transition: opacity 0.3s ease; }
+.anel-giro { stroke: var(--acento); stroke-dasharray: 24 76; opacity: 0; transition: opacity 0.2s ease; }
+.anel-fecha { stroke: var(--acento); stroke-width: 7; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; }
+.anel-check path {
+  fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0;
+}
+.onda { position: absolute; inset: 12px; border-radius: 50%; border: 2px solid var(--acento); opacity: 0; pointer-events: none; }
+
+.botao-ponto {
+  position: relative; z-index: 1; width: 178px; height: 178px; border-radius: 50%;
+  background: var(--botao-bg); color: var(--botao-fg); border: 2px solid var(--botao-borda); box-shadow: var(--botao-halo);
+  font-weight: 700; font-size: 1.05rem; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.15;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+.botao-ponto:disabled { opacity: 1; }
+.botao-ponto:not(:disabled):active { transform: scale(0.95); background: var(--botao-ativo); }
+
+/* gps e enviando: arco girando e botao apagado */
+.palco[data-estado="gps"] .anel-min, .palco[data-estado="enviando"] .anel-min, .palco[data-estado="buscando-local"] .anel-min { opacity: 0; }
+.palco[data-estado="gps"] .anel-giro, .palco[data-estado="enviando"] .anel-giro, .palco[data-estado="buscando-local"] .anel-giro { opacity: 1; animation: giro 1s linear infinite; }
+.palco[data-estado="gps"] .botao-ponto, .palco[data-estado="enviando"] .botao-ponto, .palco[data-estado="buscando-local"] .botao-ponto {
+  background: var(--bg); border-color: var(--borda); color: var(--texto-suave);
+}
+
+/* dentro: o anel se fecha, uma onda sai, o disco se enche e o check e desenhado */
+.palco[data-estado="dentro"] .anel-min { opacity: 0; }
+.palco[data-estado="dentro"] .anel-fecha { animation: fechar 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.palco[data-estado="dentro"] .onda { animation: onda 1s 0.35s ease-out forwards; }
+.palco[data-estado="dentro"] .anel-check path { animation: desenhar 0.5s 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+.palco[data-estado="dentro"] .botao-ponto {
+  background: var(--acento-forte); border-color: var(--acento-forte); color: transparent; transition-delay: 0.5s;
+}
+
+/* fora e erro: anel parado e o botao treme uma vez */
+.palco[data-estado="longe"] .anel-min, .palco[data-estado="erro"] .anel-min, .palco[data-estado="sem-local"] .anel-min { opacity: 0; }
+.palco[data-estado="longe"] .anel-trilho { stroke: var(--alerta); opacity: 0.55; }
+.palco[data-estado="erro"] .anel-trilho, .palco[data-estado="sem-local"] .anel-trilho { stroke: var(--erro); opacity: 0.55; }
+.palco[data-estado="longe"] .botao-ponto { background: var(--bg); color: var(--alerta); border-color: var(--alerta); animation: tremer 0.45s ease; }
+.palco[data-estado="erro"] .botao-ponto, .palco[data-estado="sem-local"] .botao-ponto { background: var(--bg); color: var(--erro); border-color: var(--erro); animation: tremer 0.45s ease; }
+.palco[data-estado="longe"] .botao-ponto, .palco[data-estado="sem-local"] .botao-ponto { cursor: not-allowed; }
+/* Ao chegar na loja e o botao liberar, uma onda sai do botao. */
+.palco.chegou .onda { animation: onda 1s ease-out; }
+
+@keyframes giro { to { transform: rotate(360deg); } }
+@keyframes fechar { from { opacity: 1; stroke-dashoffset: 100; } to { opacity: 1; stroke-dashoffset: 0; } }
+@keyframes desenhar { from { opacity: 1; stroke-dashoffset: 100; } to { opacity: 1; stroke-dashoffset: 0; } }
+@keyframes onda { from { opacity: 0.7; transform: scale(0.9); } to { opacity: 0; transform: scale(1.55); } }
+@keyframes tremer {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-9px); } 40% { transform: translateX(9px); }
+  60% { transform: translateX(-5px); } 80% { transform: translateX(5px); }
+}
+
+.estado { min-height: 3em; margin: 0; color: var(--texto-suave); line-height: 1.4; max-width: 320px; }
+.aviso { font-size: 0.88rem; color: #1b1404; background: var(--aviso-bg); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px; max-width: 360px; }
+#distancia-texto:empty { display: none; }
+.horario-hoje { margin: 0 0 4px; font-size: 0.9rem; color: var(--texto); font-weight: 600; max-width: 340px; line-height: 1.4; }
+.horario-hoje:empty { display: none; }
+.ausente-linha { margin: 6px 0; font-size: 0.9rem; color: var(--erro); line-height: 1.4; }
+.ausente-linha strong { font-weight: 600; }
+/* Aviso de horario na batida: texto sempre presente (a cor so reforca). Irregular usa a mesma cor dos alertas. */
+.situacao { width: 100%; max-width: 360px; margin: 10px 0 0; padding: 12px 14px; border-radius: 12px; font-size: 0.92rem; line-height: 1.4; text-align: left; border: 1px solid var(--borda); background: var(--superficie); }
+.situacao.alerta { border-color: var(--alerta); color: var(--alerta); }
+.situacao.ok { border-color: var(--ok); color: var(--ok); }
+.sub { margin-top: 18px; }
+.card > .estado:not(:empty) { min-height: 0; margin-bottom: 14px; }
+#espelho-status { min-height: 0; }
+#espelho-status:empty { display: none; }
+.erro { color: var(--erro); font-size: 0.9rem; }
+.ok-texto { color: var(--ok); font-size: 0.9rem; }
+.vazio { color: var(--texto-suave); }
+.contador { font-size: 0.8rem; color: var(--texto-suave); text-align: right; margin-top: -6px; }
+
+.recibo { width: 100%; margin-top: 12px; padding: 16px; border-radius: 14px; border: 1px solid var(--borda); background: var(--superficie); text-align: left; }
+.recibo-titulo { margin: 0 0 8px; font-family: var(--fonte-display); font-weight: var(--peso-titulo); font-size: 1.05rem; }
+.recibo dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0 0 12px; font-size: 0.9rem; }
+.recibo dt { color: var(--texto-suave); }
+.recibo dd { margin: 0; font-variant-numeric: tabular-nums; }
+.mono { font-family: ui-monospace, Consolas, monospace; }
+
+/* ===== Espelho ===== */
+.periodos { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+.chip-botao {
+  background: transparent; border: 1px solid var(--borda);
+  padding: 7px 14px; border-radius: 999px; font-size: 0.88rem; color: var(--texto-suave); min-height: 44px;
+}
+.chip-botao[aria-pressed="true"] { background: var(--acento-forte); color: #fff; border-color: transparent; }
+
+.dia { border-top: 1px solid var(--borda); padding-top: 12px; margin-top: 12px; }
+.par { display: flex; align-items: center; gap: 10px; padding: 8px 0; flex-wrap: wrap; }
+.hora { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.seta { color: var(--texto-suave); }
+
+.chip { font-size: 0.78rem; padding: 3px 9px; border-radius: 999px; font-weight: 600; background: var(--chip); }
+.chip.alerta { background: color-mix(in srgb, var(--alerta) 16%, transparent); color: var(--alerta); }
+.chip.erro { background: color-mix(in srgb, var(--erro) 16%, transparent); color: var(--erro); }
+.chip.ok { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
+
+/* ===== Painel do RH (rh.html) ===== */
+.rh-grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .rh-grid { grid-template-columns: 1fr 1fr; } }
+.linha { display: flex; gap: 10px; align-items: end; flex-wrap: wrap; }
+.linha label { flex: 1; min-width: 150px; }
+.item { border: 1px solid var(--borda); border-radius: 14px; padding: 14px; margin-bottom: 10px; background: var(--bg); }
+.item-cabeca { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.item p { margin: 6px 0; font-size: 0.92rem; }
+.acoes { display: flex; gap: 8px; margin-top: 10px; }
+.acoes button { flex: 1; padding: 10px; border-radius: 12px; font-weight: 700; min-height: 44px; }
+.aprovar { background: var(--ok); color: var(--sobre-ok); }
+.recusar { background: color-mix(in srgb, var(--erro) 14%, transparent); color: var(--erro); }
+.ancora { font-family: ui-monospace, Consolas, monospace; font-size: 0.8rem; word-break: break-all; color: var(--texto-suave); }
+
+/* Movimento reduzido: o estado final aparece sem animar; o fluxo continua legivel. */
+@media (prefers-reduced-motion: reduce) {
+  .palco[data-estado="gps"] .anel-giro, .palco[data-estado="enviando"] .anel-giro, .palco[data-estado="buscando-local"] .anel-giro { animation: none; }
+  .palco[data-estado="dentro"] .anel-fecha { animation: none; opacity: 1; stroke-dashoffset: 0; }
+  .palco[data-estado="dentro"] .anel-check path { animation: none; opacity: 1; stroke-dashoffset: 0; }
+  .palco[data-estado="dentro"] .onda { animation: none; }
+  .palco[data-estado="longe"] .botao-ponto, .palco[data-estado="erro"] .botao-ponto, .palco[data-estado="sem-local"] .botao-ponto { animation: none; }
+  .palco.chegou .onda { animation: none; }
+  .botao-ponto, .primario { transition: none; }
+}
+
+.foto-dialogo { max-width: min(92vw, 420px); padding: 12px; border: 1px solid var(--borda); border-radius: 14px; background: var(--superficie); color: inherit; text-align: center; }
+.foto-dialogo img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.foto-dialogo::backdrop { background: rgba(0, 0, 0, 0.6); }

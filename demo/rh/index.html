@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0d10">
+  <title>Ponto (demo) · RH</title>
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("ponto.tema"); } catch (e) {}
+      if (t !== "claro" && t !== "escuro") t = matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "escuro";
+      document.documentElement.dataset.tema = t;
+    })();
+  </script>
+  <link rel="manifest" href="../static/manifest.json">
+  <link rel="icon" href="../static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../static/css/app.css">
+</head>
+<body>
+  <div class="fundo" aria-hidden="true"></div>
+  <main class="wrap largo">
+    <header class="topo">
+      <span class="marca">Ponto · RH</span>
+      <div class="topo-acoes">
+        <button id="tema" class="ghost icone" type="button" aria-label="Mudar de tema" aria-pressed="true">
+          <svg class="i-sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/></svg>
+          <svg class="i-lua" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        </button>
+        <button id="sair" class="ghost" type="button" hidden>Sair</button>
+      </div>
+    </header>
+
+    <section id="login" class="card login-rh" hidden>
+      <h1>Entrar (RH)</h1>
+      <form id="form-login" class="campos">
+        <label>Email
+          <input name="email" type="email" autocomplete="username" required>
+        </label>
+        <label>Senha
+          <input name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <p id="login-erro" class="erro" role="alert" hidden></p>
+        <button class="primario" type="submit">Entrar</button>
+      </form>
+    </section>
+
+    <div id="painel" class="rh-grid" hidden>
+      <section class="card" aria-labelledby="t-pend">
+        <h1 id="t-pend">Justificativas pendentes</h1>
+        <div class="linha"><button class="ghost" id="recarregar-pend" type="button">Atualizar</button></div>
+        <p id="pend-status" class="estado" aria-live="polite"></p>
+        <div id="pend-lista"></div>
+      </section>
+
+      <section class="card" aria-labelledby="t-esp">
+        <h1 id="t-esp">Espelho por funcionário</h1>
+        <form id="form-espelho" class="campos">
+          <label>Funcionário
+            <select name="funcionario" required></select>
+          </label>
+          <div class="linha">
+            <label>De <input name="data_ini" type="date" required></label>
+            <label>Até <input name="data_fim" type="date" required></label>
+          </div>
+          <button class="primario" type="submit">Consultar</button>
+        </form>
+        <p id="esp-status" class="estado" aria-live="polite"></p>
+        <div id="esp-lista"></div>
+      </section>
+
+      <section class="card" aria-labelledby="t-int">
+        <h1 id="t-int">Integridade e âncoras</h1>
+        <p class="estado">As três cadeias, marcações (com NSR), ajustes do RH e horários, são verificadas no servidor. Copie as âncoras e guarde fora do servidor a cada fechamento.</p>
+        <div class="linha"><button class="primario" id="verificar" type="button">Verificar as três cadeias</button></div>
+        <div id="int-resultado" class="campos" style="margin-top:14px"></div>
+      </section>
+
+      <section class="card" aria-labelledby="t-man">
+        <h1 id="t-man">Lançar ajuste de ponto</h1>
+        <p class="estado">Para quem não conseguiu bater: trabalho externo ou GPS ruim. O ajuste não é uma batida e não recebe NSR: fica numa cadeia separada, com o seu nome e o motivo, e aparece no espelho como "ajuste do RH".</p>
+        <form id="form-manual" class="campos">
+          <label>Funcionário
+            <select name="funcionario" required></select>
+          </label>
+          <label>Data e hora (horário da loja)
+            <input name="ts_local" type="datetime-local" required>
+          </label>
+          <label>Motivo
+            <textarea name="motivo" rows="3" minlength="10" maxlength="500" required placeholder="Ex.: entrega externa autorizada pelo gerente"></textarea>
+          </label>
+          <p id="man-status" class="estado" aria-live="polite"></p>
+          <button class="primario" type="submit">Lançar ajuste</button>
+        </form>
+        <h2 class="sub">Ajustes recentes</h2>
+        <div id="man-lista"></div>
+      </section>
+
+      <section class="card" aria-labelledby="t-hor">
+        <h1 id="t-hor">Horários (somente leitura)</h1>
+        <p class="estado">Os horários são carregados no servidor e não podem ser alterados por aqui. Uma batida antes ou depois do horário é sinalizada no espelho; o registro nunca muda.</p>
+        <div id="hor-lista"></div>
+      </section>
+
+      <section class="card" aria-labelledby="t-csv">
+        <h1 id="t-csv">Exportar marcações</h1>
+        <form id="form-csv" class="campos">
+          <div class="linha">
+            <label>De <input name="data_ini" type="date" required></label>
+            <label>Até <input name="data_fim" type="date" required></label>
+          </div>
+          <button class="primario" type="submit">Baixar marcações (CSV)</button>
+          <button class="ghost" id="baixar-ajustes" type="button">Baixar ajustes do RH (CSV)</button>
+          <p class="estado">As marcações têm NSR e são só as batidas reais. Os ajustes saem em arquivo à parte. Nenhum dos dois é o leiaute oficial do AFD/AEJ da Portaria 671/2021.</p>
+          <p id="csv-erro" class="erro" role="alert" hidden></p>
+        </form>
+      </section>
+    </div>
+  </main>
+  <script src="../static/demo.js" data-tela="rh" data-outro="../"></script>
+  <script type="module" src="../static/js/rh.js"></script>
+</body>
+</html>
+
